@@ -39,7 +39,7 @@ class Controls {
             this.renderer.render();
             this.cycleCount++;
             this.updateCycleDisplay();
-        }, 1000);
+        }, 100);
     }
 
     pause() {
