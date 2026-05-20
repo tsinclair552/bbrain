@@ -10,6 +10,7 @@ RESOURCES_DIR="$CONTENTS_DIR/Resources"
 go build -o "$MACOS_DIR/bbrain" ./cmd/bbrain
 mkdir -p "$RESOURCES_DIR"
 cp -r web "$RESOURCES_DIR/web"
+cp web/icon.icns "$RESOURCES_DIR/"
 
 cat > "$CONTENTS_DIR/Info.plist" << EOF
 <?xml version="1.0" encoding="UTF-8"?>
@@ -30,6 +31,8 @@ cat > "$CONTENTS_DIR/Info.plist" << EOF
     <string>1.0</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
+    <key>CFBundleIconFile</key>
+    <string>icon</string>
     <key>LSMinimumSystemVersion</key>
     <string>10.15</string>
 </dict>
