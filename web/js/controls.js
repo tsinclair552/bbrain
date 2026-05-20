@@ -66,6 +66,6 @@ class Controls {
     }
 
     updateCycleDisplay() {
-        this.cycleDisplay.textContent = String(this.cycleCount).padStart(6, '0').replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        this.cycleDisplay.textContent = String(this.cycleCount).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     }
 }
