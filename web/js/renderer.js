@@ -1,17 +1,14 @@
 class Renderer {
     constructor(grid, container, theme) {
         this.grid = grid;
-        this.container = container;
         this.theme = theme;
         this.cells = [];
-
-        container.style.display = 'grid';
-        container.style.gridTemplateColumns = `repeat(${grid.size}, 1fr)`;
-        container.style.gridTemplateRows = `repeat(${grid.size}, 1fr)`;
-
-        for (let i = 0; i < grid.size * grid.size; i++) {
+        const total = grid.size * grid.size;
+        for (let i = 0; i < total; i++) {
             const cell = document.createElement('div');
-            cell.className = 'grid-cell';
+            cell.className = 'grid-pixel';
+            cell.style.gridColumn = String((i % grid.size) + 1);
+            cell.style.gridRow = String(Math.floor(i / grid.size) + 1);
             container.appendChild(cell);
             this.cells.push(cell);
         }
