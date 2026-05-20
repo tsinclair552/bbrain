@@ -43,8 +43,8 @@ input[type=number] { -moz-appearance: textfield; }
                 <label class="font-caption text-ink-muted-48" for="density-input">Density</label>
                 <input class="w-8 bg-transparent border-none focus:ring-0 p-0 font-body-strong text-ink text-center" id="density-input" type="number" min="1" max="100" value="50">
                 <div class="flex flex-col -space-y-1">
-                    <button class="material-symbols-outlined text-[14px] leading-none text-ink-muted-80 hover:text-action-blue">expand_less</button>
-                    <button class="material-symbols-outlined text-[14px] leading-none text-ink-muted-80 hover:text-action-blue">expand_more</button>
+                    <button id="density-up" class="material-symbols-outlined text-[14px] leading-none text-ink-muted-80 hover:text-action-blue">expand_less</button>
+                    <button id="density-down" class="material-symbols-outlined text-[14px] leading-none text-ink-muted-80 hover:text-action-blue">expand_more</button>
                 </div>
             </div>
             <div class="relative group flex items-center bg-canvas-white border border-hairline rounded-full h-[32px] px-lg gap-xxs cursor-pointer hover:border-action-blue transition-colors">
@@ -94,6 +94,16 @@ input[type=number] { -moz-appearance: textfield; }
             document.getElementById('vibe-label').textContent = val;
             renderer.setTheme(THEMES[val]);
         });
+    });
+
+    document.getElementById('density-up').addEventListener('click', function() {
+        const input = document.getElementById('density-input');
+        input.value = Math.min(100, parseInt(input.value) + 1);
+    });
+
+    document.getElementById('density-down').addEventListener('click', function() {
+        const input = document.getElementById('density-input');
+        input.value = Math.max(1, parseInt(input.value) - 1);
     });
 
     setInterval(function() {

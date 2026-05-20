@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"os/signal"
+	"path/filepath"
 	"sync/atomic"
 	"syscall"
 	"time"
@@ -20,13 +21,21 @@ func main() {
 
 	addr := fmt.Sprintf(":%d", *port)
 
+	execDir := filepath.Dir(os.Args[0])
+	webDir := filepath.Join(execDir, "web")
+	if _, err := os.Stat(webDir); os.IsNotExist(err) {
+		webDir = filepath.Join(execDir, "..", "Resources", "web")
+	}
+	if _, err := os.Stat(webDir); os.IsNotExist(err) {
+		webDir = "web"
+	}
+
 	var lastHeartbeat atomic.Int64
 	lastHeartbeat.Store(time.Now().UnixMilli())
 
 	mux := http.NewServeMux()
 
-	fs := http.FileServer(http.Dir("web"))
-	mux.Handle("/", fs)
+	mux.Handle("/", http.FileServer(http.Dir(webDir)))
 
 	mux.HandleFunc("/heartbeat", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {

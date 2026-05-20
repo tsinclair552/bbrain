@@ -5,8 +5,11 @@ APP_NAME="BBrain"
 BUNDLE_DIR="$APP_NAME.app"
 CONTENTS_DIR="$BUNDLE_DIR/Contents"
 MACOS_DIR="$CONTENTS_DIR/MacOS"
+RESOURCES_DIR="$CONTENTS_DIR/Resources"
 
 go build -o "$MACOS_DIR/bbrain" ./cmd/bbrain
+mkdir -p "$RESOURCES_DIR"
+cp -r web "$RESOURCES_DIR/web"
 
 cat > "$CONTENTS_DIR/Info.plist" << EOF
 <?xml version="1.0" encoding="UTF-8"?>

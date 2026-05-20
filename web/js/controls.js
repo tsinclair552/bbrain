@@ -19,11 +19,16 @@ class Controls {
         this.stopBtn.addEventListener('click', () => this.stop());
     }
 
+    getDensity() {
+        const val = parseInt(this.densityInput.value);
+        if (isNaN(val)) return 50;
+        return Math.max(1, Math.min(100, val));
+    }
+
     start() {
         if (this.running) return;
         if (this.grid.current.every(v => v === STATE.OFF)) {
-            const d = parseInt(this.densityInput.value) || 50;
-            this.grid.randomize(d);
+            this.grid.randomize(this.getDensity());
             this.renderer.render();
             this.cycleCount = 0;
             this.updateCycleDisplay();
@@ -46,8 +51,7 @@ class Controls {
 
     reset() {
         this.pause();
-        const d = parseInt(this.densityInput.value) || 50;
-        this.grid.randomize(d);
+        this.grid.randomize(this.getDensity());
         this.renderer.render();
         this.cycleCount = 0;
         this.updateCycleDisplay();
@@ -62,6 +66,6 @@ class Controls {
     }
 
     updateCycleDisplay() {
-        this.cycleDisplay.textContent = String(this.cycleCount).padStart(6, '0');
+        this.cycleDisplay.textContent = String(this.cycleCount).padStart(6, '0').replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     }
 }
