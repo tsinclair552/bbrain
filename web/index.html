@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<style>
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+.grid-canvas { display: grid; aspect-ratio: 1 / 1; position: relative; }
+.grid-cell { transition: background-color 0.15s ease; }
+input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number] { -moz-appearance: textfield; }
+</style>
+</head>
+<body class="bg-canvas-parchment font-body text-ink antialiased overflow-x-hidden">
+
+<nav class="bg-surface-black dark:bg-surface-black fixed top-0 w-full h-[44px] z-[100] flex justify-between items-center px-lg">
+    <div class="flex items-center gap-xl">
+        <span class="font-display-md text-[20px] font-semibold text-canvas-white tracking-tight">Brian's Brain</span>
+    </div>
+</nav>
+
+<header class="sticky top-[44px] z-[90] w-full h-[52px] bg-surface/80 backdrop-blur-xl border-b border-hairline">
+    <div class="flex justify-between items-center px-lg max-w-[1440px] mx-auto w-full h-full">
+        <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-action-blue">grid_view</span>
+            <h1 class="font-tagline text-tagline text-ink">Simulation Controls</h1>
+        </div>
+        <div class="flex items-center gap-md">
+            <div class="flex items-center gap-xs">
+                <button id="btn-start" class="bg-action-blue text-on-primary px-lg py-xxs rounded-full font-button-utility text-button-utility active:scale-95 transition-transform">Start</button>
+                <button id="btn-stop" class="bg-action-blue text-on-primary px-lg py-xxs rounded-full font-button-utility text-button-utility active:scale-95 transition-transform">Stop</button>
+                <button id="btn-pause" class="border border-action-blue text-action-blue px-lg py-xxs rounded-full font-button-utility text-button-utility active:scale-95 transition-transform">Pause</button>
+                <button id="btn-reset" class="border border-action-blue text-action-blue px-lg py-xxs rounded-full font-button-utility text-button-utility active:scale-95 transition-transform">Reset</button>
+            </div>
+            <div class="h-6 w-px bg-divider-soft mx-xs"></div>
+            <div class="flex items-center gap-xs">
+                <span class="font-caption-strong text-ink-muted-48">Cycles:</span>
+                <span id="cycle-count" class="font-body-strong text-ink tabular-nums">000,000</span>
+            </div>
+            <div class="relative flex items-center bg-canvas-white border border-hairline rounded-full h-[32px] px-sm gap-xs">
+                <label class="font-caption text-ink-muted-48" for="density-input">Density</label>
+                <input class="w-8 bg-transparent border-none focus:ring-0 p-0 font-body-strong text-ink text-center" id="density-input" type="number" min="1" max="100" value="50">
+                <div class="flex flex-col -space-y-1">
+                    <button class="material-symbols-outlined text-[14px] leading-none text-ink-muted-80 hover:text-action-blue">expand_less</button>
+                    <button class="material-symbols-outlined text-[14px] leading-none text-ink-muted-80 hover:text-action-blue">expand_more</button>
+                </div>
+            </div>
+            <div class="relative group flex items-center bg-canvas-white border border-hairline rounded-full h-[32px] px-lg gap-xxs cursor-pointer hover:border-action-blue transition-colors">
+                <span id="vibe-label" class="font-caption text-ink">Neural Pulse</span>
+                <span class="material-symbols-outlined text-[16px] text-ink-muted-48">expand_more</span>
+                <div class="absolute top-full left-0 mt-1 w-full bg-canvas-white border border-hairline rounded-lg shadow-lg opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity z-[100]">
+                    <ul class="py-1">
+                        <li class="px-lg py-1.5 font-caption text-ink hover:bg-surface-container-low cursor-pointer" data-vibe="Neural Pulse">Neural Pulse</li>
+                        <li class="px-lg py-1.5 font-caption text-ink hover:bg-surface-container-low cursor-pointer" data-vibe="Heatmap">Heatmap</li>
+                        <li class="px-lg py-1.5 font-caption text-ink hover:bg-surface-container-low cursor-pointer" data-vibe="Cyberpunk">Cyberpunk</li>
+                        <li class="px-lg py-1.5 font-caption text-ink hover:bg-surface-container-low cursor-pointer" data-vibe="Minimalist">Minimalist</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="relative min-h-[calc(100vh-96px)] flex items-center justify-center p-xl">
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-from)_0%,_transparent_70%)] from-surface-container-low/30 to-transparent"></div>
+    </div>
+    <div id="grid-container" class="relative z-10 w-full max-w-[768px] aspect-square rounded-sm border border-hairline grid-canvas"></div>
+</main>
+
+<footer class="bg-canvas-parchment w-full py-xl border-t border-divider-soft">
+    <div class="flex flex-col items-center px-lg max-w-[980px] mx-auto gap-md">
+        <span class="font-caption-strong text-caption-strong text-ink uppercase tracking-widest">Brian's Brain</span>
+        <p class="font-fine-print text-fine-print text-ink-muted-48">&copy; 2026 Brian's Brain. Designed for precision.</p>
+    </div>
+</footer>
+
+<script src="js/grid.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/controls.js"></script>
+<script>
+(function() {
+    const grid = new Grid(64);
+    const container = document.getElementById('grid-container');
+    const renderer = new Renderer(grid, container, THEMES['Neural Pulse']);
+    const controls = new Controls(grid, renderer);
+
+    document.querySelectorAll('[data-vibe]').forEach(function(el) {
+        el.addEventListener('click', function() {
+            const val = this.dataset.vibe;
+            document.getElementById('vibe-label').textContent = val;
+            renderer.setTheme(THEMES[val]);
+        });
+    });
+
+    setInterval(function() {
+        fetch('/heartbeat', { method: 'POST', cache: 'no-store' });
+    }, 500);
+
+    window.addEventListener('beforeunload', function() {
+        navigator.sendBeacon('/shutdown');
+    });
+})();
+</script>
+</body>
+</html>
